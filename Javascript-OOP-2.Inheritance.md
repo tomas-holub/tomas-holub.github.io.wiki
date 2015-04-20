@@ -69,3 +69,20 @@ console.log(painter.colours);        // ['green']
 console.log(painter.showColours());  // ['green']
 console.log(painter1.showColours()); // ['']
 ```
+
+### Prototypal Inheritance by Mr. Crockford
+
+```javascript
+function objectCreate(obj) {
+    function F(){}
+    F.prototype = obj;
+    return new F();
+}
+
+var parent = {
+    colours: ['blue', 'red']
+}
+
+var child = objectCreate(parent);
+console.log(child.colours);
+```
