@@ -58,11 +58,3 @@ Person.prototype.sayName = function(){
 
 var Tom = new Person("Tom",30);
 ```
-```javascript
-```
-```javascript
-```
-```javascript
-```
-```javascript
-```
