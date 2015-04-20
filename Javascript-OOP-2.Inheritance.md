@@ -1,0 +1,71 @@
+# Inheritance in JS
+
+### Prototype chaining
+```javascript
+function Parent() {
+    this.colours = [];
+}
+Parent.prototype.showColours = function () {
+    return this.colours;
+}
+
+function Child() {}
+Child.prototype = new Parent();
+
+var painter = new Child();
+var painter1 = new Child();
+painter.colours.push('green');
+
+console.log(painter.colours);
+console.log(painter.showColours());
+console.log(painter1.showColours()); // green!
+
+```
+
+### Constructor Stealing
+```javascript
+function Parent() {
+    this.colours = [];
+}
+Parent.prototype.showColours = function () {
+    return this.colours;
+}
+
+function Child() {
+    var child = this;
+    Parent.call(child);
+}
+
+var painter = new Child();
+var painter1 = new Child();
+painter.colours.push('green');
+
+console.log(painter.colours);
+console.log(painter.showColours());  // ! doesn't exist
+```
+
+### Combination Inheritance
+
+```javascript
+function Parent() {
+    this.colours = [];
+}
+Parent.prototype.showColours = function () {
+    return this.colours;
+}
+
+function Child() {
+    var child = this;
+    Parent.call(child);
+}
+
+Child.prototype = new Parent();
+
+var painter = new Child();
+var painter1 = new Child();
+painter.colours.push('green');
+
+console.log(painter.colours);        // ['green']
+console.log(painter.showColours());  // ['green']
+console.log(painter1.showColours()); // ['']
+```
