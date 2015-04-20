@@ -41,9 +41,6 @@ Person.prototype.sayName = function() {
 }
 
 var Tom = new Person();
-Tom.name = "Tom";
-Tom.age = 30;
-
 ```
 
 ### Combination Constructor/Prototype pattern
