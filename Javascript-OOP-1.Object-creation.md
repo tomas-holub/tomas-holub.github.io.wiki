@@ -4,7 +4,7 @@
 ```javascript
 
 function createPerson(name,age){
-    var o = {};
+    var o = new Object();
     o.name = name;
     o.age = age;
     o.sayName = function(){
