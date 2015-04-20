@@ -1,5 +1,26 @@
 # Object creation
 
+### Constructor function
+```javascript
+var Tom = new Object();
+Tom.name = "Tom";
+Tom.age = 30;
+Tom.sayName = function() {
+    return this.name;
+}
+```
+
+### Literal Object Notation
+```javascript
+var Tom = {
+    name: "Tom",
+    age: 30,
+    sayName: function(){
+        return this.name;
+    }
+};
+```
+
 ### Factory pattern:
 ```javascript
 
