@@ -55,3 +55,17 @@ Person.prototype.sayName = function(){
 
 var Tom = new Person("Tom",30);
 ```
+
+### Dynamic Prototype pattern
+```javascript
+function Person(name,age){
+   this.name = name;
+   this.age  = age;
+   if (typeof this.sayName !== 'function') {
+       Person.prototype.sayName = function(){
+           return this.name;
+       }
+   }
+}
+var Tom = new Person("Tom",30);
+```
