@@ -86,3 +86,21 @@ var parent = {
 var child = objectCreate(parent);
 console.log(child.colours);
 ```
+
+### Prototypal Inheritance ECMA Script 5
+
+```javascript
+var parent = {
+    colours: ['blue', 'red']
+}
+
+var child = Object.create(parent);
+console.log(child.colours);
+
+var child1 = Object.create(parent, {
+    colours: {
+        value: ['yellow', 'pink']
+    }
+});
+console.log(child1.colours);
+```
